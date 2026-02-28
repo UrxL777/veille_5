@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projet de veille - Bases de données</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            padding: 0;
+            background-color: midnightblue;
+            color: aliceblue;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            background-color: steelblue;
+            color: white;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 32px;
+        }
+
+        h2 {
+            font-size: 24px;
+            cursor: pointer;
+            color: lightskyblue;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+
+        h2:hover {
+            color: lightcyan;
+        }
+
+        section {
+            border-left: 4px solid steelblue;
+            padding-left: 15px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-family: 'Courier New';
+            line-height: 1.6;
+            color: lightblue;
+        }
+
+        .contenu {
+            display: none;
+        }
+
+        main {
+            flex: 1;
+            padding: 30px 0 40px;
+            width: 600px;
+            margin: 0 auto;
+        }
+
+        .intro-texte {
+            font-family: 'Courier New';
+            text-align: center;
+            color: slategray;
+            font-size: 15px;
+            margin-bottom: 5px;
+            font-style: italic;
+        }
+
+        .fleche {
+            text-align: center;
+            font-size: 28px;
+            color: slategray;
+            animation: rebond 1.2s infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes rebond {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(8px); }
+        }
+
+        footer {
+            text-align: center;
+            background-color: steelblue;
+            color: aliceblue;
+            padding: 20px;
+            font-family: 'Courier New';
+            font-size: 14px;
+            margin-top: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>LES BASES DE DONNÉES : MySQL, SQLite et MongoDB</h1>
+    </header>
+
+    <main>
+        <p class="intro-texte">Cliquez sur un titre pour découvrir son contenu ↓</p>
+        <div class="fleche">⌄</div>
+
+        <section>
+            <h2>MySQL</h2>
+            <p class="contenu">MySQL est un SGBDR (système de gestion de base de données relationnelles) et un logiciel open source. Cela signifie que les données y sont organisées en tables, un peu comme des fichiers Excel avec des lignes et des colonnes, mais qui peuvent être reliées entre elles pour former des relations complexes. MySQL possède une grande capacité pour enregistrer d'énormes quantités de données de manière cohérente et efficace, tout en utilisant le langage SQL (Structured Query Language) pour interroger, manipuler et gérer ces informations. Le fait qu'il soit open source implique que son code est librement accessible, ce qui permet aux individus ou aux organisations de l'utiliser gratuitement, de l'adapter à leurs besoins spécifiques ou de contribuer à son amélioration.
+
+Pour exemple concret prenons l'UEFA qui organise la compétition de la League des champions. Grâce à MySQL elle peut créer plusieurs tables dont une table matchs pour chaque rencontre et une table tickets qui relie un spectateur à un match précis de la compétition. Avec cette organisation il devient possible de répondre à des questions comme : Combien de billets ont été vendus pour le match Barcelone vs Dortmund à sa date précise ? Ou combien de spectateurs ont réservé des places VIP ?</p>
+        </section>
+
+        <section>
+            <h2>SQLite</h2>
+            <p class="contenu">SQLite est un SGBDR (système de gestion de base de données relationnelles) qui, contrairement à MySQL, est directement intégré dans l'application elle-même. Cela signifie qu'il n'a pas besoin d'installer ou de gérer un serveur séparé, car la base de données est contenue dans un simple fichier sur l'ordinateur ou le téléphone. En plus d'être open source et d'utiliser le langage SQL comme MySQL, il présente d'autres caractéristiques importantes : sa portabilité (la base est stockée dans un fichier unique, ce qui facilite le partage et la sauvegarde) et son utilisation locale, qui le rend idéal pour les applications mobiles, les logiciels embarqués ou les projets qui n'ont pas besoin d'un serveur complexe.
+
+Exemple concret: une application mobile de billetterie comme TIKERAMA, conçue pour la vente de billets de concerts, utilise SQLite pour stocker localement les données des utilisateurs (informations personnelles, réservations, historique). Comme tout est contenu dans un fichier unique, l'application reste rapide et fonctionne même hors connexion, permettant par exemple à un utilisateur de consulter ses tickets déjà réservés sans connexion Internet.</p>
+        </section>
+
+        <section>
+            <h2>Mongo DB</h2>
+            <p class="contenu">MongoDB est un système de gestion de base de données open source, mais contrairement à MySQL et SQLite, il est de type NoSQL. Cela signifie qu'il n'est pas relationnel : il n'organise pas les données en tables avec lignes et colonnes, mais en documents au format JSON. Chaque document est une structure flexible qui peut contenir des champs différents, ce qui rend MongoDB particulièrement adapté aux données complexes et variées. Sa force réside dans sa flexibilité et sa scalabilité, c'est-à-dire sa capacité à gérer de très grandes quantités de données et à s'adapter facilement aux environnements modernes comme les applications web, mobiles et le cloud.
+
+Exemple concret: imaginons une plateforme numérique de l'UEFA Champions League 2026 qui veut gérer non seulement les tickets, mais aussi les interactions des fans sur les réseaux sociaux, les statistiques en temps réel des matchs et les contenus multimédias (photos, vidéos, commentaires). Avec MongoDB, elle peut stocker des données très variées : un document pour un match peut contenir les équipes, les scores, les statistiques détaillées, mais aussi des flux de commentaires des spectateurs. Un autre document peut concerner un utilisateur, avec ses préférences, ses tickets achetés, ses interactions sociales et ses contenus partagés. Grâce à cette flexibilité, l'UEFA peut interroger la base pour savoir par exemple : Quels joueurs ont généré le plus de réactions sur les réseaux sociaux pendant un match ? ou Quels types de contenus multimédias sont les plus consultés par les fans VIP ?</p>
+        </section>
+    </main>
+
+    <footer>
+        Projet de veille technologique — SIMPLON &nbsp;|&nbsp; MySQL · SQLite · MongoDB
+    </footer>
+
+    <script>
+        const titres = document.querySelectorAll('h2');
+
+        titres.forEach(function(titre) {
+            titre.addEventListener('click', function() {
+                const paragraphe = titre.nextElementSibling;
+                if (!paragraphe) return;
+
+                if (paragraphe.style.display === 'none' || paragraphe.style.display === '') {
+                    paragraphe.style.display = 'block';
+                    paragraphe.style.backgroundColor = 'steelblue';
+                    paragraphe.style.color = 'aliceblue';
+                    paragraphe.style.padding = '15px';
+                    paragraphe.style.borderRadius = '8px';
+                } else {
+                    paragraphe.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
